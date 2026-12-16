@@ -50,7 +50,62 @@ public class ReadFiles {
             } 
         }
         s.close();
+        System.out.println(found);
         return found;
     }
 
+        // count all the lines. we'll use an accumulator. nextLine() will be needed inside the loop
+
+        public static int countLines(String filename) throws IOException {
+            Scanner s = new Scanner(new File(filename));
+            int count = 0; 
+
+            while (s.hasNext()) {
+                s.nextLine(); // reads the line and moves the cursor
+                count++;
+            }
+            s.close();
+            System.out.println(count);
+            return count;
+        }
+
+        public static int countTokens(String filename) throws IOException {
+            Scanner s = new Scanner(new File(filename));
+            int count = 0; 
+
+            while (s.hasNext()) {
+                s.next(); // reads one token at a time, and move the cursor.
+                count++;
+            }
+            s.close();
+            System.out.println(count);
+            return count;
+        }
+
+        public static int countTokensLongerThan(String filename, int minLength) throws IOException {
+            Scanner s = new Scanner(new File(filename));
+            int count = 0; 
+
+            while (s.hasNext()) {
+                String token = s.next(); // store the next token here, not just read it.
+                if (token.length() > minLength) count++; // check to see if its length is greater than the minLength, then add 1 to count
+            }
+            s.close();
+            System.out.println(count);
+            return count;
+        }
+
+
+  /* ===== CHECKPOINT 3: Max Tracking =====
+     * CHALLENGE:
+     * Write topStudent(String filename) that returns the NAME of the highest score.
+     * Example: [Ada 92, Grace 88, Alan 75, Katherine 97]  ->  "Katherine"
+     * Tools:   next(), nextInt(), max tracking, a variable to remember the best name
+     */
+        public static String topStudent(String filename) throws IOException {
+            Scanner s = new Scanner(new File(filename)); 
+            String topStudent = "";
+            int topScore = 0;
+            
+        }
 }
