@@ -1,0 +1,8 @@
+Ada 92
+Grace 88
+Alan 75
+Katherine 97
+Linus 81
+Margaret 89
+Dennis 68
+Barbara 84
