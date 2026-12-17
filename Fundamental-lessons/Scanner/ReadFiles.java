@@ -163,10 +163,26 @@ public class ReadFiles {
     // create helper function to average the scores in an arraylist
     public static double averageScore(ArrayList<Integer> scores) {
         int sum = 0;
+
         for (int score : scores) {
             sum += score;
         }
+        System.out.println((double) sum / scores.size());
         return (double) sum / scores.size();
     }
 
+     /* ===== CHECKPOINT 3: File to Filtered List =====
+     * CHALLENGE:
+     * Write passing(String filename, int cutoff) that RETURNS A NEW ArrayList containing every
+     * name with a score >= cutoff.
+     * Example: grades.txt, 90  ->  [Ada, Katherine]
+     * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
+     */
+    public static  ArrayList<String> passing(String filename, int cutoff) throws IOException { 
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> passing = new ArrayList<String>();
+        while (s.hasNext()) { 
+            
+        }
+    }
 }
