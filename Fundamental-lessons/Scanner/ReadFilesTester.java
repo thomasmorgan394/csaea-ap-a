@@ -1,4 +1,5 @@
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class ReadFilesTester {
     public static void main(String[] args) throws IOException {
@@ -10,8 +11,16 @@ public class ReadFilesTester {
         ReadFiles.countLines("grades.txt");
          ReadFiles.countTokens("lorem.txt");
         ReadFiles.countTokensLongerThan("lorem.txt", 3);
-        ReadFiles.topStudent("grades.txt");
+
+        ReadFiles.printRecords("grades.txt");
+
+        ArrayList<Integer> scores = ReadFiles.readScores("grades.txt");
+        System.out.println(ReadFiles.averageScore(scores));
+
+
     }
+
+  
 
 
 }
