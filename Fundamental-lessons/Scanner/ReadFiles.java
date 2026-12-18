@@ -190,10 +190,25 @@ public static double receiptTotal(String filename) throws IOException {
         System.out.println(name + " -> " + cost);
         total += cost;
     }
-
     s.close();
     System.out.println("Prints and returns: " + total);
     return total;
 }
+    public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+    Scanner s = new Scanner(new File(filename));
+    ArrayList<String> dead = new ArrayList<String>();
+    while (s.hasNext()) {
+        String name = s.next();
+        String partCategory = s.next();
+        boolean works = s.nextBoolean();
+        System.out.println(name + " [" + partCategory + "] " + (works ? "OK" : "DEAD"));
+    if (partCategory.equals(category) && !works) {dead.add(name);
 
+    }
+}
+
+    s.close();
+    System.out.println("Prints and returns: " + dead);
+    return dead;
+}
 }
